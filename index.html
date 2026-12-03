@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps Genius Pendidikan Islam Tahun 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk kesan bunyi interaktif tanpa pautan luar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Font: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #163d39;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Latar belakang gaya moden licin hijau zamrud seperti contoh gambar */
+        .wallpaper-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 18% 12%, #63827e 0%, #37625c 35%, #17443f 72%, #0c2623 100%);
+            overflow: hidden;
+        }
+
+        .wallpaper-orb-1 {
+            position: absolute;
+            top: -12%;
+            left: -14%;
+            width: 78vw;
+            height: 78vw;
+            max-width: 680px;
+            max-height: 680px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(164, 194, 189, 0.35), rgba(52, 102, 95, 0.1) 65%, transparent 75%);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .wallpaper-petal {
+            position: absolute;
+            top: 14%;
+            right: -18%;
+            width: 98vw;
+            height: 84vh;
+            max-width: 780px;
+            border-radius: 44% 56% 52% 48% / 38% 42% 58% 62%;
+            background: linear-gradient(135deg, #2d7c70 0%, #1d5d54 45%, #103833 100%);
+            border: 2px solid rgba(11, 35, 32, 0.7);
+            box-shadow: -20px 25px 60px rgba(0, 0, 0, 0.45), inset 14px 14px 36px rgba(132, 224, 208, 0.22);
+            transform: rotate(-14deg);
+        }
+
+        .wallpaper-orb-2 {
+            position: absolute;
+            bottom: -15%;
+            left: -10%;
+            width: 56vw;
+            height: 36vw;
+            max-width: 440px;
+            max-height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #236158, #0f302c);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+            transform: rotate(18deg);
+        }
+
+        /* Gaya Ikon Aplikasi (Squircle) */
+        .app-icon-box {
+            border-radius: 24px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.45);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+        }
+
+        .app-tile:hover .app-icon-box {
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+        }
+
+        .app-tile:active .app-icon-box {
+            transform: scale(0.95);
+        }
+
+        /* Animasi kemasukan */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-enter {
+            animation: fadeSlideUp 0.32s ease-out forwards;
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Scrollbar kemas */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.08); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.28); border-radius: 99px; }
+    </style>
+</head>
+<body class="text-white selection:bg-emerald-400 selection:text-emerald-950">
+
+    <!-- Lapisan Latar Belakang -->
+    <div class="wallpaper-bg" aria-hidden="true">
+        <div class="wallpaper-orb-1"></div>
+        <div class="wallpaper-petal"></div>
+        <div class="wallpaper-orb-2"></div>
+    </div>
+
+    <!-- Bar Atas Kawalan Bunyi & Status -->
+    <div class="max-w-2xl mx-auto px-4 pt-4 flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 bg-black/25 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full text-xs font-medium text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>KSSR Semakan • Teks Latin</span>
+        </div>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="inline-flex items-center gap-1.5 bg-black/25 hover:bg-black/40 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full text-xs font-medium text-white transition cursor-pointer" title="Tukar kesan bunyi">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">Bunyi: Hidup</span>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SKRIN 1: LAMAN UTAMA (LAUNCHER APPS GENIUS) -->
+    <!-- ========================================== -->
+    <main id="homeScreen" class="max-w-2xl mx-auto px-5 pt-6 pb-12 animate-enter">
+        <!-- Tajuk Utama -->
+        <header class="text-center mb-8 sm:mb-10">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide text-white drop-shadow-md">
+                APPS GENIUS PENDIDIKAN ISLAM
+            </h1>
+            <p class="mt-1.5 text-sm sm:text-base text-emerald-100/90 font-medium">
+                Tahun 1 • 7 Bidang Lengkap • 70 Soalan Kuiz
+            </p>
+        </header>
+
+        <!-- Grid Ikon Aplikasi (3 Kolum seperti gambar contoh) -->
+        <div id="appGrid" class="grid grid-cols-3 gap-x-4 gap-y-7 sm:gap-x-8 sm:gap-y-9 justify-items-center">
+            <!-- Ikon dijana secara dinamik oleh JavaScript -->
+        </div>
+
+        <!-- Ringkasan Kemajuan Ringkas di Bawah -->
+        <div class="mt-10 bg-black/25 backdrop-blur-md border border-white/15 rounded-3xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl">
+                    ⭐
+                </div>
+                <div>
+                    <p class="text-xs text-emerald-200 font-medium">Jumlah Markah Keseluruhan</p>
+                    <p class="text-lg font-extrabold text-white"><span id="homeTotalScore">0</span> / 70 Soalan</p>
+                </div>
+            </div>
+            <button onclick="openAchievements()" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-lg transition cursor-pointer">
+                Lihat Skor
+            </button>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SKRIN 2: PAPARAN BIDANG (NOTA & KUIZ)      -->
+    <!-- ========================================== -->
+    <section id="moduleScreen" class="hidden max-w-2xl mx-auto px-4 pt-4 pb-12 animate-enter">
+        <!-- Bar Navigasi Bidang -->
+        <div class="flex items-center justify-between gap-3 mb-4">
+            <button onclick="goHome()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-2xl text-sm font-bold text-white transition cursor-pointer">
+                <span>←</span>
+                <span>Utama</span>
+            </button>
+            <div class="text-right">
+                <span id="moduleBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white/20 text-white">Bidang</span>
+            </div>
+        </div>
+
+        <!-- Kad Utama Putih/Cerah Mesra Kanak-Kanak -->
+        <div class="bg-white text-slate-800 rounded-[28px] shadow-2xl overflow-hidden border border-white/40">
+            <!-- Kepala Kad Bidang -->
+            <div id="moduleHeaderBg" class="p-5 sm:p-6 text-white flex items-center gap-4">
+                <div id="moduleHeaderIcon" class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-inner">
+                    <!-- Ikon SVG -->
+                </div>
+                <div class="min-w-0">
+                    <h2 id="moduleTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">Tajuk Bidang</h2>
+                    <p id="moduleSubtitle" class="text-xs sm:text-sm text-white/90 mt-1">Penerangan ringkas</p>
+                </div>
+            </div>
+
+            <!-- Penukar Tab: Nota Ringkas vs Kuiz 10 Soalan -->
+            <div class="p-3 bg-slate-100 border-b border-slate-200 grid grid-cols-2 gap-2">
+                <button id="tabNotaBtn" onclick="switchTab('nota')" class="py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>📖</span>
+                    <span>Nota Ringkas</span>
+                </button>
+                <button id="tabKuizBtn" onclick="switchTab('kuiz')" class="py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🎯</span>
+                    <span>Kuiz (10 Soalan)</span>
+                </button>
+            </div>
+
+            <!-- KANDUNGAN TAB 1: NOTA RINGKAS -->
+            <div id="notaContainer" class="p-5 sm:p-6 space-y-4">
+                <div id="notaList" class="space-y-3.5">
+                    <!-- Kad nota dijana oleh JS -->
+                </div>
+                <div class="pt-3">
+                    <button onclick="switchTab('kuiz')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Mula Kuiz 10 Soalan</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KANDUNGAN TAB 2: KUIZ INTERAKTIF -->
+            <div id="kuizContainer" class="hidden p-5 sm:p-6">
+                <!-- Bahagian Soalan Aktif -->
+                <div id="quizPlayArea">
+                    <!-- Bar Kemajuan -->
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+                        <span id="quizProgressText">Soalan 1 daripada 10</span>
+                        <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Markah: <span id="quizCurrentScore">0</span></span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-5">
+                        <div id="quizProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+                    </div>
+
+                    <!-- Teks Soalan -->
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 mb-5">
+                        <p id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                            Soalan akan dipaparkan di sini.
+                        </p>
+                    </div>
+
+                    <!-- Pilihan Jawapan A, B, C, D -->
+                    <div id="quizOptions" class="space-y-3">
+                        <!-- Butang jawapan dijana oleh JS -->
+                    </div>
+
+                    <!-- Kotak Maklum Balas Selepas Menjawab -->
+                    <div id="quizFeedback" class="hidden mt-5 rounded-2xl p-4 border animate-pop">
+                        <div class="flex items-start gap-3">
+                            <span id="feedbackEmoji" class="text-2xl leading-none mt-0.5">🎉</span>
+                            <div class="flex-1">
+                                <p id="feedbackTitle" class="font-extrabold text-sm sm:text-base"></p>
+                                <p id="feedbackExplain" class="text-xs sm:text-sm mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+                        <button id="nextQuestionBtn" onclick="nextQuestion()" class="mt-4 w-full py-3 rounded-xl font-bold text-sm text-white bg-slate-800 hover:bg-slate-700 transition cursor-pointer">
+                            Soalan Seterusnya →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bahagian Keputusan Akhir Kuiz -->
+                <div id="quizResultArea" class="hidden text-center py-4 animate-pop">
+                    <div id="resultStars" class="text-4xl sm:text-5xl mb-3 tracking-widest">⭐⭐⭐</div>
+                    <h3 id="resultHeading" class="text-2xl font-extrabold text-slate-800">Tahniah, Bijak!</h3>
+                    <p id="resultSubtext" class="text-sm text-slate-500 mt-1 mb-6">Kamu berjaya menamatkan kuiz ini.</p>
+
+                    <div class="inline-flex flex-col items-center justify-center bg-emerald-50 border-2 border-emerald-200 rounded-3xl px-8 py-5 mb-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Skor Kamu</span>
+                        <span class="text-4xl font-black text-emerald-600 mt-1"><span id="finalScoreNum">10</span> / 10</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="restartCurrentQuiz()" class="py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                            🔄 Ulang Kuiz
+                        </button>
+                        <button onclick="goHome()" class="py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                            🏠 Pilih Bidang Lain
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SKRIN 3: PENCAPAIAN & REKOD SKOR           -->
+    <!-- ========================================== -->
+    <section id="achievementScreen" class="hidden max-w-2xl mx-auto px-4 pt-4 pb-12 animate-enter">
+        <div class="flex items-center justify-between mb-4">
+            <button onclick="goHome()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 px-4 py-2.5 rounded-2xl text-sm font-bold text-white transition cursor-pointer">
+                <span>←</span>
+                <span>Utama</span>
+            </button>
+            <button onclick="openResetModal()" class="text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/30 text-rose-100 px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Set Semula Skor
+            </button>
+        </div>
+
+        <div class="bg-white text-slate-800 rounded-[28px] shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-6 text-white text-center">
+                <div class="text-5xl mb-2">🏆</div>
+                <h2 class="text-2xl font-extrabold">Pencapaian Genius Saya</h2>
+                <p class="text-sm text-amber-50 mt-1">Kumpul semua 70 markah untuk menjadi Bintang Pendidikan Islam!</p>
+                <div class="mt-4 inline-flex items-center gap-3 bg-black/20 backdrop-blur-sm px-5 py-2 rounded-full">
+                    <span class="font-extrabold text-lg"><span id="achTotalScore">0</span> / 70</span>
+                    <span class="text-amber-200">•</span>
+                    <span id="achRankLabel" class="text-sm font-bold text-amber-100">Mula Belajar</span>
+                </div>
+            </div>
+
+            <div id="achievementList" class="p-5 sm:p-6 space-y-3.5">
+                <!-- Senarai kemajuan setiap bidang -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODAL PENGESAHAN SET SEMULA (TIADA alert)  -->
+    <!-- ========================================== -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-3">⚠️</div>
+            <h3 class="text-lg font-extrabold">Set Semula Semua Skor?</h3>
+            <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Semua markah kuiz yang telah disimpan akan dipadamkan supaya kamu boleh mencuba semula dari awal.
+            </p>
+            <div class="mt-5 grid grid-cols-2 gap-3">
+                <button onclick="closeResetModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm text-slate-700 transition cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="confirmResetScores()" class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 font-bold text-sm text-white transition cursor-pointer">
+                    Ya, Padam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIK APLIKASI & DATA BUKU TEKS TAHUN 1    -->
+    <!-- ========================================== -->
+    <script>
+        // ==========================================
+        // 1. DATA LENGKAP 7 BIDANG (TEKS LATIN)
+        // Sumber: Buku Teks Pendidikan Islam Tahun 1 (KSSR Semakan)
+        // ==========================================
+        const MODULES = [
+            {
+                id: 'tilawah',
+                label: 'Genius Tilawah',
+                fullTitle: 'Al-Quran (Tilawah)',
+                subtitle: 'Unit 1 - 14: Huruf Hijaiyah, Tajwid & Tanda Waqaf',
+                iconBg: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
+                headerClass: 'bg-gradient-to-r from-violet-600 to-indigo-600',
+                // Ikon Al-Quran Terbuka di atas Rehal
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <circle cx="32" cy="32" r="24" fill="#fde68a" fill-opacity="0.28"/>
+                        <path d="M12 20C12 18.9 12.9 18 14 18H27C29.8 18 32 20.2 32 23V46C32 43.8 30.2 42 28 42H14C12.9 42 12 41.1 12 40V20Z" fill="#ffffff" stroke="#312e81" stroke-width="2.2"/>
+                        <path d="M52 20C52 18.9 51.1 18 50 18H37C34.2 18 32 20.2 32 23V46C32 43.8 33.8 42 36 42H50C51.1 42 52 41.1 52 40V20Z" fill="#f8fafc" stroke="#312e81" stroke-width="2.2"/>
+                        <path d="M17 25H26M17 30H26M17 35H24" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M38 25H47M38 30H47M38 35H45" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M22 46L32 52L42 46" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1 - 3: Baris Asas & Tanwin',
+                        points: [
+                            'Fathah ialah baris satu di atas (bunyi "a").',
+                            'Kasrah ialah baris satu di bawah (bunyi "i").',
+                            'Dhommah ialah baris satu di hadapan (bunyi "u").',
+                            'Tanwin ialah baris dua: Fathatain ("an"), Kasratain ("in"), dan Dhommatain ("un").'
+                        ]
+                    },
+                    {
+                        title: 'Unit 4 - 8: Hukum Tajwid Asas',
+                        points: [
+                            'Izhar Halqi & Izhar Syafawi dibaca dengan terang dan jelas tanpa dengung.',
+                            'Huruf Nun dan Mim bertasydid (bersabdu) dibaca dengung selama 2 harakat.',
+                            'Lafaz Allah dibaca tebal (Taghliz) jika sebelumnya berbaris atas atau hadapan, dan dibaca nipis (Tarqiq) jika sebelumnya berbaris bawah.',
+                            'Iqlab bermaksud menukarkan bunyi Nun mati atau Tanwin kepada huruf Mim berserta dengung.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 10 - 14: Mad, Tanda Waqaf & Hamzah Wasal',
+                        points: [
+                            'Mad bermaksud memanjangkan bacaan (2, 4, 5 atau 6 harakat mengikut jenis mad).',
+                            'Tanda Waqaf "Mim kecil" bermaksud lazim (wajib) berhenti.',
+                            'Tanda Waqaf "La" (Lam Alif) bermaksud dilarang berhenti.',
+                            'Tanda "Jim" bermaksud harus berhenti atau sambung bacaan.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Apakah nama bagi tanda baris satu di atas pada huruf hijaiyah?',
+                        options: ['Fathah', 'Kasrah', 'Dhommah', 'Sukun'],
+                        ans: 0,
+                        explain: 'Fathah ialah tanda baris satu di atas yang menghasilkan bunyi "a".'
+                    },
+                    {
+                        q: 'Apakah nama bagi tanda baris satu di bawah pada huruf hijaiyah?',
+                        options: ['Dhommah', 'Fathah', 'Kasrah', 'Tasydid'],
+                        ans: 2,
+                        explain: 'Kasrah ialah tanda baris satu di bawah yang menghasilkan bunyi "i".'
+                    },
+                    {
+                        q: 'Tanda baris satu di hadapan pada huruf hijaiyah dipanggil apa?',
+                        options: ['Kasrah', 'Dhommah', 'Fathah', 'Tanwin'],
+                        ans: 1,
+                        explain: 'Dhommah ialah tanda baris satu di hadapan yang menghasilkan bunyi "u".'
+                    },
+                    {
+                        q: 'Tanda baris dua di atas (Fathatain), di bawah (Kasratain) dan di hadapan (Dhommatain) dikenali sebagai bacaan...',
+                        options: ['Qalqalah', 'Lin', 'Tanwin', 'Mad'],
+                        ans: 2,
+                        explain: 'Fathatain, Kasratain dan Dhommatain merupakan tanda bacaan Tanwin.'
+                    },
+                    {
+                        q: 'Bagaimanakah cara membaca hukum Izhar Halqi?',
+                        options: ['Jelas dan terang tanpa dengung', 'Dengung panjang 6 harakat', 'Disembunyikan bunyinya', 'Ditukar kepada bunyi Mim'],
+                        ans: 0,
+                        explain: 'Izhar Halqi dibaca dengan terang dan jelas tanpa dengung.'
+                    },
+                    {
+                        q: 'Berapakah kadar panjang bacaan dengung bagi huruf Nun dan Mim bertasydid (bersabdu)?',
+                        options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'],
+                        ans: 1,
+                        explain: 'Huruf Nun dan Mim yang bertasydid dibaca dengung dengan kadar 2 harakat.'
+                    },
+                    {
+                        q: 'Apabila kalimah Allah (Lafzul Jalalah) didahului huruf berbaris atas atau hadapan, huruf Lam dibaca secara...',
+                        options: ['Nipis (Tarqiq)', 'Pendek', 'Tebal (Taghliz)', 'Senyap'],
+                        ans: 2,
+                        explain: 'Lafaz Allah dibaca tebal (Taghliz) jika huruf sebelumnya berbaris fathah atau dhommah.'
+                    },
+                    {
+                        q: 'Apakah maksud hukum bacaan Iqlab?',
+                        options: ['Berhenti pada akhir ayat', 'Memanjangkan bunyi huruf', 'Melantunkan bunyi huruf', 'Menukarkan bunyi Nun mati atau Tanwin kepada huruf Mim'],
+                        ans: 3,
+                        explain: 'Iqlab ialah menukarkan bunyi Nun mati atau Tanwin kepada huruf Mim apabila bertemu huruf Ba.'
+                    },
+                    {
+                        q: 'Apakah maksud tanda waqaf "Mim kecil" (Waqaf Lazim) dalam Al-Quran?',
+                        options: ['Dilarang berhenti', 'Lazim (wajib) berhenti', 'Lebih baik sambung', 'Harus sambung sahaja'],
+                        ans: 1,
+                        explain: 'Tanda waqaf Mim kecil menunjukkan tempat yang lazim (wajib) berhenti.'
+                    },
+                    {
+                        q: 'Apakah maksud tanda waqaf "La" (Lam Alif) dalam Al-Quran?',
+                        options: ['Wajib berhenti', 'Lebih baik berhenti', 'Dilarang berhenti', 'Berhenti pada salah satu tempat'],
+                        ans: 2,
+                        explain: 'Tanda waqaf "La" bermaksud dilarang berhenti pada tempat tersebut.'
+                    }
+                ]
+            },
+            {
+                id: 'hafazan',
+                label: 'Genius Hafazan',
+                fullTitle: 'Al-Quran (Hafazan)',
+                subtitle: 'Unit 1 & 2: Surah Al-Fatihah & Surah Al-Ikhlas',
+                iconBg: 'linear-gradient(135deg, #f97316 0%, #f59e0b 100%)',
+                headerClass: 'bg-gradient-to-r from-orange-500 to-amber-500',
+                // Ikon Bulan Sabit, Bintang & Gelombang Suara Hafazan
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <circle cx="48" cy="15" r="7" fill="#fef08a" fill-opacity="0.7"/>
+                        <path d="M36 16C26.1 16 18 24.1 18 34C18 43.9 26.1 52 36 52C41.8 52 46.9 49.2 50.2 44.9C48.2 45.6 46 46 43.7 46C33.8 46 25.8 38 25.8 28.1C25.8 23.4 27.6 19.2 30.6 16C32.3 16 34.1 16 36 16Z" fill="#ffffff" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M42 23L43.8 27.2L48.4 27.6L44.9 30.6L46 35L42 32.6L38 35L39.1 30.6L35.6 27.6L40.2 27.2L42 23Z" fill="#fde047" stroke="#9a3412" stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Surah Al-Fatihah (7 Ayat)',
+                        points: [
+                            '1. Bismillahirrahmanirrahim.',
+                            '2. Alhamdulillahi Rabbil alamin.',
+                            '3. Ar-Rahmanirrahim. | 4. Maliki yaumiddin.',
+                            '5. Iyyaka na\'budu wa iyyaka nasta\'in.',
+                            '6. Ihdinassiratal mustaqim.',
+                            '7. Siratallazina an\'amta \'alaihim ghairil maghdubi \'alaihim waladdallin.',
+                            'Wajib dibaca dengan bertajwid dalam setiap rakaat solat.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2: Surah Al-Ikhlas (4 Ayat)',
+                        points: [
+                            '1. Qul huwallahu ahad.',
+                            '2. Allahus samad.',
+                            '3. Lam yalid walam yulad.',
+                            '4. Walam yakullahu kufuwan ahad.',
+                            'Digalakkan membaca Surah Al-Ikhlas, Al-Falaq dan An-Nas sebelum tidur seperti amalan Nabi Muhammad SAW.'
+                        ]
+                    },
+                    {
+                        title: 'Teknik Menghafaz Berkesan',
+                        points: [
+                            'Kaedah Tikrar: Membaca secara berulang kali sehingga lancar.',
+                            'Memerhati persamaan dan perbezaan bunyi di hujung ayat.',
+                            'Meminta guru atau rakan menyemak bacaan (Tasmi\').'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Berapakah jumlah keseluruhan ayat dalam Surah Al-Fatihah?',
+                        options: ['5 ayat', '6 ayat', '7 ayat', '8 ayat'],
+                        ans: 2,
+                        explain: 'Surah Al-Fatihah mengandungi 7 ayat bermula dengan Bismillahirrahmanirrahim.'
+                    },
+                    {
+                        q: 'Apakah ayat pertama dalam Surah Al-Fatihah?',
+                        options: ['Alhamdulillahi Rabbil alamin', 'Bismillahirrahmanirrahim', 'Maliki yaumiddin', 'Ar-Rahmanirrahim'],
+                        ans: 1,
+                        explain: 'Ayat pertama Surah Al-Fatihah ialah Bismillahirrahmanirrahim.'
+                    },
+                    {
+                        q: 'Lengkapkan ayat kedua Surah Al-Fatihah: "Alhamdulillahi Rabbil..."',
+                        options: ['Mustaqim', 'Alamin', 'Rahim', 'Din'],
+                        ans: 1,
+                        explain: 'Ayat kedua yang lengkap ialah "Alhamdulillahi Rabbil alamin".'
+                    },
+                    {
+                        q: 'Lengkapkan ayat kelima Surah Al-Fatihah: "Iyyaka na\'budu wa iyyaka..."',
+                        options: ['Nasta\'in', 'An\'amta', 'Mustaqim', 'Dallin'],
+                        ans: 0,
+                        explain: 'Ayat kelima yang lengkap ialah "Iyyaka na\'budu wa iyyaka nasta\'in".'
+                    },
+                    {
+                        q: 'Bilakah kita wajib membaca Surah Al-Fatihah setiap hari?',
+                        options: ['Ketika makan', 'Ketika menunaikan solat', 'Ketika bermain', 'Ketika mandi'],
+                        ans: 1,
+                        explain: 'Membaca Surah Al-Fatihah merupakan salah satu rukun wajib dalam solat.'
+                    },
+                    {
+                        q: 'Berapakah jumlah ayat dalam Surah Al-Ikhlas?',
+                        options: ['3 ayat', '4 ayat', '5 ayat', '6 ayat'],
+                        ans: 1,
+                        explain: 'Surah Al-Ikhlas mengandungi 4 ayat yang ringkas dan mudah dihafaz.'
+                    },
+                    {
+                        q: 'Apakah ayat pertama dalam Surah Al-Ikhlas?',
+                        options: ['Allahus samad', 'Lam yalid walam yulad', 'Qul huwallahu ahad', 'Walam yakullahu kufuwan ahad'],
+                        ans: 2,
+                        explain: 'Ayat pertama Surah Al-Ikhlas ialah "Qul huwallahu ahad".'
+                    },
+                    {
+                        q: 'Lengkapkan ayat kedua Surah Al-Ikhlas: "Allahu..."',
+                        options: ['Ahad', 'Akbar', 'As-Samad', 'Yulad'],
+                        ans: 2,
+                        explain: 'Ayat kedua Surah Al-Ikhlas ialah "Allahus samad".'
+                    },
+                    {
+                        q: 'Lengkapkan ayat ketiga Surah Al-Ikhlas: "Lam yalid walam..."',
+                        options: ['Yulad', 'Ahad', 'Kufuwan', 'Yakun'],
+                        ans: 0,
+                        explain: 'Ayat ketiga Surah Al-Ikhlas ialah "Lam yalid walam yulad".'
+                    },
+                    {
+                        q: 'Selain di dalam solat, bilakah waktu yang digalakkan mengamalkan bacaan Surah Al-Ikhlas seperti sunnah Nabi Muhammad SAW?',
+                        options: ['Ketika masuk tandas', 'Sebelum tidur', 'Ketika berlari', 'Ketika sedang marah sahaja'],
+                        ans: 1,
+                        explain: 'Kita digalakkan membaca Surah Al-Ikhlas, Al-Falaq dan An-Nas sebelum tidur.'
+                    }
+                ]
+            },
+            {
+                id: 'jawi',
+                label: 'Genius Jawi',
+                fullTitle: 'Bidang Jawi (Teks Latin)',
+                subtitle: 'Unit 1 - 6: Huruf Jawi, Suku Kata Terbuka & Tertutup',
+                iconBg: 'linear-gradient(135deg, #d946ef 0%, #9333ea 100%)',
+                headerClass: 'bg-gradient-to-r from-fuchsia-600 to-purple-600',
+                // Ikon Mata Pena Khat & Skrol
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <rect x="14" y="14" width="36" height="36" rx="10" fill="#ffffff" fill-opacity="0.92"/>
+                        <path d="M43 21L26 38L23 44L29 41L46 24L43 21Z" fill="#a855f7" stroke="#581c87" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M39 25L42 28" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M19 46H43" stroke="#9333ea" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Dunia Ku Indah (Kenali Huruf Jawi)',
+                        points: [
+                            'Tulisan Jawi dibaca dan ditulis dari arah kanan ke kiri.',
+                            'Terdapat 6 huruf Jawi tambahan yang tiada dalam huruf Hijaiyah Arab: Ca, Nga, Pa, Ga, Va, dan Nya.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2 & 3: Vokal & Suku Kata Terbuka',
+                        points: [
+                            'Tiga huruf vokal utama Jawi ialah Alif (a), Wau (u / o), dan Ya (i / e taling).',
+                            'Contoh perkataan suku kata terbuka (Unit 3 - Kedai Kek Ummi): buku, meja, sudu, roti, topi, ibu, bunga, pasu, tisu, ceri.',
+                            'Huruf yang TIDAK boleh disambung selepasnya ialah: Alif, Dal, Zal, Ra, Zai, dan Wau.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 4 - 6: Suku Kata Tertutup & Gabungan',
+                        points: [
+                            'Contoh satu suku kata tertutup (Unit 4): bas, jam, cat, kad, tin, zip, jus, sup, bot, sos.',
+                            'Contoh dua suku kata tertutup (Unit 5): tendang, congkak, manggis, sampah, kumbang, songkok.',
+                            'Contoh gabungan suku kata terbuka + tertutup (Unit 6): ikan, paus, jerung, belut, sotong, ketam, udang, tiram, siput, kerang.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Dari arah manakah kita mula menulis dan membaca tulisan Jawi?',
+                        options: ['Dari kiri ke kanan', 'Dari kanan ke kiri', 'Dari bawah ke atas', 'Dari tengah ke tepi'],
+                        ans: 1,
+                        explain: 'Tulisan Jawi sentiasa ditulis dan dibaca dari arah kanan ke kiri.'
+                    },
+                    {
+                        q: 'Manakah antara kumpulan huruf berikut merupakan huruf Jawi yang TIADA dalam huruf Hijaiyah (Arab)?',
+                        options: ['Alif, Ba, Ta, Tha', 'Ca, Nga, Pa, Ga, Nya', 'Jim, Ha, Kho, Dal', 'Sin, Syin, Sod, Dod'],
+                        ans: 1,
+                        explain: 'Huruf Ca, Nga, Pa, Ga, Va dan Nya ialah huruf khas dalam tulisan Jawi.'
+                    },
+                    {
+                        q: 'Apakah tiga huruf vokal utama dalam tulisan Jawi yang dipelajari dalam Unit 2?',
+                        options: ['Ba, Ta, Sa', 'Alif, Wau, Ya', 'Mim, Nun, Lam', 'Kaf, Ga, Fa'],
+                        ans: 1,
+                        explain: 'Tiga huruf vokal utama dalam Jawi ialah Alif, Wau dan Ya.'
+                    },
+                    {
+                        q: 'Apabila huruf "Ba" digabungkan dengan huruf vokal "Alif", apakah bunyi suku kata terbuka yang terhasil?',
+                        options: ['Bi', 'Bu', 'Ba', 'Be'],
+                        ans: 2,
+                        explain: 'Huruf Ba + Alif membentuk bunyi suku kata terbuka "Ba".'
+                    },
+                    {
+                        q: 'Manakah antara berikut merupakan contoh perkataan dua suku kata terbuka daripada Unit 3 (Kedai Kek Ummi)?',
+                        options: ['Bas', 'Buku', 'Jam', 'Kad'],
+                        ans: 1,
+                        explain: '"Buku" terdiri daripada dua suku kata terbuka iaitu "bu" + "ku".'
+                    },
+                    {
+                        q: 'Huruf Jawi manakah yang TIDAK boleh disambung dengan huruf selepasnya?',
+                        options: ['Ba, Ta dan Nun', 'Sin, Syin dan Mim', 'Alif, Dal, Ra dan Wau', 'Kaf, Lam dan Ya'],
+                        ans: 2,
+                        explain: 'Huruf Alif, Dal, Zal, Ra, Zai dan Wau tidak boleh disambung dengan huruf selepasnya.'
+                    },
+                    {
+                        q: 'Dalam Unit 4 (Seronoknya Di Pasar Raya), manakah contoh perkataan satu suku kata tertutup?',
+                        options: ['Bunga', 'Meja', 'Bas', 'Roti'],
+                        ans: 2,
+                        explain: '"Bas" ialah perkataan satu suku kata tertutup (diakhiri huruf konsonan).'
+                    },
+                    {
+                        q: 'Dalam ejaan Jawi, huruf vokal "Ya" mewakili dua bunyi vokal Rumi iaitu...',
+                        options: ['a dan u', 'i dan e (taling)', 'o dan u', 'a dan o'],
+                        ans: 1,
+                        explain: 'Huruf vokal Ya digunakan bagi bunyi "i" (seperti tin) dan "e taling" (seperti beg/jem).'
+                    },
+                    {
+                        q: 'Dalam ejaan Jawi, huruf vokal "Wau" mewakili dua bunyi vokal Rumi iaitu...',
+                        options: ['u dan o', 'a dan i', 'e dan a', 'i dan u'],
+                        ans: 0,
+                        explain: 'Huruf vokal Wau digunakan bagi bunyi "u" (seperti jus, sup) dan "o" (seperti bot, sos).'
+                    },
+                    {
+                        q: 'Manakah antara haiwan laut berikut yang dipelajari dalam Unit 6 (Sekolahku Gemilang)?',
+                        options: ['Gajah dan Harimau', 'Sotong, Ketam dan Udang', 'Kucing dan Arnab', 'Burung dan Ayam'],
+                        ans: 1,
+                        explain: 'Unit 6 memaparkan hidupan laut seperti sotong, ketam, udang, ikan, paus dan jerung.'
+                    }
+                ]
+            },
+            {
+                id: 'akidah',
+                label: 'Genius Akidah',
+                fullTitle: 'Bidang Akidah',
+                subtitle: 'Unit 1 - 3: Rukun Iman, Rukun Islam & Ar-Rahman Ar-Rahim',
+                iconBg: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                headerClass: 'bg-gradient-to-r from-blue-600 to-indigo-600',
+                // Ikon Kaabah & Bintang Cahaya Iman
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <circle cx="32" cy="14" r="4" fill="#fde047"/>
+                        <rect x="16" y="22" width="32" height="28" rx="4" fill="#1e293b" stroke="#ffffff" stroke-width="2.2"/>
+                        <rect x="16" y="28" width="32" height="5" fill="#fbbf24"/>
+                        <rect x="28" y="38" width="8" height="12" rx="1.5" fill="#fbbf24"/>
+                        <path d="M12 52H52" stroke="#bfdbfe" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Iman Peganganku (6 Rukun Iman)',
+                        points: [
+                            'Iman ialah meyakini dengan hati, menyebut dengan lidah dan membuktikan dengan amalan.',
+                            '6 Rukun Iman: (1) Beriman kepada Allah, (2) Malaikat, (3) Kitab-kitab, (4) Rasul, (5) Hari Kiamat, (6) Qada\' dan Qadar.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2: Islam Cara Hidupku (5 Rukun Islam)',
+                        points: [
+                            '5 Rukun Islam: (1) Mengucap dua kalimah syahadah, (2) Mendirikan solat 5 waktu, (3) Berpuasa pada bulan Ramadan, (4) Mengeluarkan zakat, (5) Menunaikan haji bagi yang mampu.',
+                            'Kepentingan Rukun Islam: menyembah hanya Allah, berakhlak mulia, melatih bersabar dan mengeratkan silaturahim.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 3: Tuhanku Ar-Rahman Ar-Rahim',
+                        points: [
+                            'Ar-Rahman bermaksud Allah Maha Pemurah terhadap sekalian hamba dan makhluk-Nya.',
+                            'Ar-Rahim bermaksud Allah Maha Pengasih dan Penyayang terhadap hamba-hamba-Nya yang beriman.',
+                            'Bukti keimanan: Menjaga hubungan baik sesama manusia, bersifat belas kasihan dan bersyukur atas nikmat Allah.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Apakah pengertian Iman menurut buku teks Pendidikan Islam Tahun 1?',
+                        options: [
+                            'Hanya menyebut dengan mulut tanpa beramal',
+                            'Meyakini dengan hati, menyebut dengan lidah dan membuktikan dengan amalan',
+                            'Membaca buku setiap hari sahaja',
+                            'Menyimpan kepercayaan dalam hati sahaja'
+                        ],
+                        ans: 1,
+                        explain: 'Iman yang sempurna merangkumi keyakinan hati, ucapan lidah dan pembuktian melalui amalan.'
+                    },
+                    {
+                        q: 'Berapakah bilangan Rukun Iman yang wajib dipercayai oleh setiap orang Islam?',
+                        options: ['4 perkara', '5 perkara', '6 perkara', '7 perkara'],
+                        ans: 2,
+                        explain: 'Rukun Iman mempunyai 6 perkara yang wajib diyakini oleh setiap Muslim.'
+                    },
+                    {
+                        q: 'Apakah Rukun Iman yang pertama?',
+                        options: ['Beriman kepada Malaikat', 'Beriman kepada Allah', 'Beriman kepada Kitab', 'Beriman kepada Rasul'],
+                        ans: 1,
+                        explain: 'Rukun Iman yang pertama ialah beriman kepada Allah Yang Maha Esa.'
+                    },
+                    {
+                        q: 'Apakah Rukun Iman yang keenam?',
+                        options: ['Beriman kepada Hari Kiamat', 'Beriman kepada Kitab-kitab', 'Beriman kepada Qada\' dan Qadar', 'Beriman kepada Para Rasul'],
+                        ans: 2,
+                        explain: 'Rukun Iman yang keenam ialah beriman kepada Qada\' dan Qadar.'
+                    },
+                    {
+                        q: 'Berapakah bilangan Rukun Islam?',
+                        options: ['3 perkara', '5 perkara', '6 perkara', '13 perkara'],
+                        ans: 1,
+                        explain: 'Rukun Islam mempunyai 5 perkara asas yang wajib diamalkan oleh umat Islam.'
+                    },
+                    {
+                        q: 'Apakah Rukun Islam yang pertama?',
+                        options: ['Mengeluarkan zakat', 'Mendirikan solat lima waktu', 'Mengucap dua kalimah syahadah', 'Menunaikan haji'],
+                        ans: 2,
+                        explain: 'Rukun Islam pertama ialah mengucap dua kalimah syahadah.'
+                    },
+                    {
+                        q: 'Pada bulan apakah umat Islam diwajibkan berpuasa menurut Rukun Islam ketiga?',
+                        options: ['Bulan Syawal', 'Bulan Rabiulawal', 'Bulan Ramadan', 'Bulan Muharam'],
+                        ans: 2,
+                        explain: 'Rukun Islam ketiga ialah berpuasa pada bulan Ramadan.'
+                    },
+                    {
+                        q: 'Apakah maksud nama Allah "Ar-Rahman"?',
+                        options: [
+                            'Allah Maha Pemurah terhadap sekalian hamba dan makhluk-Nya',
+                            'Allah Maha Mengetahui segala rahsia',
+                            'Allah Maha Mendengar doa hamba-Nya',
+                            'Allah Maha Melihat segala perbuatan'
+                        ],
+                        ans: 0,
+                        explain: 'Ar-Rahman bermaksud Allah Maha Pemurah terhadap sekalian hamba dan makhluk-Nya.'
+                    },
+                    {
+                        q: 'Apakah maksud nama Allah "Ar-Rahim"?',
+                        options: [
+                            'Allah Maha Kaya',
+                            'Allah Maha Pengasih dan Penyayang terhadap hamba-Nya yang beriman',
+                            'Allah Maha Pencipta langit dan bumi',
+                            'Allah Maha Bijaksana'
+                        ],
+                        ans: 1,
+                        explain: 'Ar-Rahim bermaksud Allah Maha Pengasih dan Penyayang terhadap hamba-hamba-Nya yang beriman.'
+                    },
+                    {
+                        q: 'Manakah antara tindakan berikut membuktikan keimanan kita kepada Allah Ar-Rahman dan Ar-Rahim?',
+                        options: [
+                            'Bergaduh dengan adik-beradik',
+                            'Membazir air ketika membasuh kereta',
+                            'Menjaga hubungan baik, bersifat belas kasihan dan bersyukur',
+                            'Membiarkan bilik tidur berselerak'
+                        ],
+                        ans: 2,
+                        explain: 'Orang yang beriman kepada Ar-Rahman dan Ar-Rahim akan saling menyayangi, membantu dan bersyukur.'
+                    }
+                ]
+            },
+            {
+                id: 'ibadah',
+                label: 'Genius Ibadah',
+                fullTitle: 'Bidang Ibadah',
+                subtitle: 'Unit 1 - 5: Air, Istinjak, Wuduk & Solat Sempurna',
+                iconBg: 'linear-gradient(135deg, #06b6d4 0%, #0d9488 100%)',
+                headerClass: 'bg-gradient-to-r from-cyan-600 to-teal-600',
+                // Ikon Titisan Air Suci & Sejadah
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <path d="M32 10C32 10 17 28 17 38.5C17 46.8 23.7 53.5 32 53.5C40.3 53.5 47 46.8 47 38.5C47 28 32 10 32 10Z" fill="#ffffff" stroke="#115e59" stroke-width="2.4" stroke-linejoin="round"/>
+                        <path d="M24 38.5C24 43 27.6 46.5 32 46.5" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="38" cy="31" r="2.5" fill="#bae6fd"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Air Dalam Kehidupan',
+                        points: [
+                            'Air Mutlak: Suci dan menyucikan (air hujan, air sungai, air laut, air perigi, air mata air, air embun, air salji).',
+                            'Air Muqayyad (air kopi, sabun) & Air Musta\'mal: Suci tetapi tidak menyucikan.',
+                            'Air Musyammas: Makruh digunakan pada tubuh badan.',
+                            'Air Mutanajjis: Tidak suci dan tidak menyucikan.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2 & 3: Istinjak & Wuduk Sempurna',
+                        points: [
+                            'Hukum beristinjak ialah wajib menggunakan air mutlak atau 3 kali sapuan benda kesat (batu/tisu).',
+                            'Adab tandas: Melangkah masuk dengan kaki kiri, keluar dengan kaki kanan dan membaca doa.',
+                            'Wuduk ialah meratakan air pada anggota tertentu berserta niat. Perkara batal wuduk termasuk keluar sesuatu dari qubul/dubur dan tidur tidak tetap punggung.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 4 & 5: Solat Tiang Agama & 13 Rukun Solat',
+                        points: [
+                            'Solat 5 waktu: Subuh (2 rakaat), Zohor (4), Asar (4), Maghrib (3), Isyak (4).',
+                            'Rukun Solat ada 13 perkara bermula dengan niat, berdiri bagi yang mampu, takbiratul ihram, membaca Al-Fatihah hingga memberi salam pertama dan tertib.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Apakah yang dimaksudkan dengan Air Mutlak?',
+                        options: [
+                            'Air yang bercampur dengan kopi atau sirap',
+                            'Air yang kekal dengan sifat asal kejadiannya, suci dan menyucikan',
+                            'Air yang telah terkena najis',
+                            'Air yang tidak boleh digunakan untuk berwuduk'
+                        ],
+                        ans: 1,
+                        explain: 'Air Mutlak ialah air yang suci lagi menyucikan untuk berwuduk, mandi wajib dan menghilangkan najis.'
+                    },
+                    {
+                        q: 'Manakah antara berikut merupakan contoh-contoh Air Mutlak?',
+                        options: [
+                            'Air sirap, air teh dan air kopi',
+                            'Air hujan, air sungai dan air laut',
+                            'Air sabun dan air basuhan wuduk',
+                            'Air laici dan air kelapa'
+                        ],
+                        ans: 1,
+                        explain: 'Air hujan, air sungai, air laut, air perigi, air mata air, air embun dan salji ialah Air Mutlak.'
+                    },
+                    {
+                        q: 'Apakah hukum menggunakan Air Musyammas (air dalam bekas berkarat di bawah terik matahari) pada tubuh badan?',
+                        options: ['Wajib', 'Sunat', 'Makruh', 'Harus'],
+                        ans: 2,
+                        explain: 'Penggunaan Air Musyammas pada tubuh badan adalah makruh kerana boleh menyebabkan penyakit kulit.'
+                    },
+                    {
+                        q: 'Apakah hukum beristinjak selepas membuang air kecil atau air besar?',
+                        options: ['Sunat', 'Wajib', 'Makruh', 'Harus'],
+                        ans: 1,
+                        explain: 'Hukum beristinjak adalah wajib bagi memastikan kebersihan diri dan sahnya ibadah.'
+                    },
+                    {
+                        q: 'Jika tiada air, berapakah bilangan sapuan minimum apabila beristinjak menggunakan benda kesat seperti batu atau tisu?',
+                        options: ['1 kali sapuan', '2 kali sapuan', '3 kali sapuan', '5 kali sapuan'],
+                        ans: 2,
+                        explain: 'Cara beristinjak dengan benda kesat ialah menyapu sekurang-kurangnya 3 kali dengan benda yang bersih dan kering.'
+                    },
+                    {
+                        q: 'Kaki manakah yang disunatkan didahulukan ketika melangkah masuk ke dalam tandas?',
+                        options: ['Kaki kanan', 'Kaki kiri', 'Kedua-dua belah kaki', 'Mana-mana kaki'],
+                        ans: 1,
+                        explain: 'Adab masuk tandas ialah melangkah masuk dengan kaki kiri dan keluar dengan kaki kanan.'
+                    },
+                    {
+                        q: 'Apakah maksud Wuduk?',
+                        options: [
+                            'Mandi menggunakan sabun wangi',
+                            'Perbuatan meratakan air pada anggota tertentu berserta dengan niat',
+                            'Membasuh tangan sebelum makan sahaja',
+                            'Menyapu debu tanah pada muka'
+                        ],
+                        ans: 1,
+                        explain: 'Wuduk ialah perbuatan meratakan air pada anggota tertentu berserta dengan niat.'
+                    },
+                    {
+                        q: 'Manakah antara perkara berikut yang MEMBATALKAN wuduk?',
+                        options: [
+                            'Bercakap ketika mengambil wuduk',
+                            'Keluar sesuatu daripada qubul atau dubur (seperti terkentut)',
+                            'Membasuh tangan kanan dahulu',
+                            'Membaca doa selepas wuduk'
+                        ],
+                        ans: 1,
+                        explain: 'Keluar sesuatu dari qubul dan dubur membatalkan wuduk (manakala bercakap ketika berwuduk hukumnya makruh).'
+                    },
+                    {
+                        q: 'Berapakah bilangan rakaat bagi Solat Subuh dan Solat Maghrib?',
+                        options: [
+                            'Subuh 4 rakaat, Maghrib 4 rakaat',
+                            'Subuh 2 rakaat, Maghrib 3 rakaat',
+                            'Subuh 3 rakaat, Maghrib 2 rakaat',
+                            'Subuh 2 rakaat, Maghrib 4 rakaat'
+                        ],
+                        ans: 1,
+                        explain: 'Solat Subuh mempunyai 2 rakaat manakala Solat Maghrib mempunyai 3 rakaat.'
+                    },
+                    {
+                        q: 'Berapakah jumlah keseluruhan Rukun Solat yang mesti dilakukan agar solat sah?',
+                        options: ['5 perkara', '6 perkara', '10 perkara', '13 perkara'],
+                        ans: 3,
+                        explain: 'Rukun Solat mengandungi 13 perkara yang wajib disempurnakan dengan tertib.'
+                    }
+                ]
+            },
+            {
+                id: 'sirah',
+                label: 'Genius Sirah',
+                fullTitle: 'Bidang Sirah',
+                subtitle: 'Unit 1 - 3: Kelahiran, Sifat Siddiq & Keluarga Nabi SAW',
+                iconBg: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                headerClass: 'bg-gradient-to-r from-emerald-600 to-green-600',
+                // Ikon Kubah Masjid Nabawi
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <path d="M32 13V18" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="11" r="2.5" fill="#fde047"/>
+                        <path d="M16 36C16 25 23 18 32 18C41 18 48 25 48 36H16Z" fill="#ffffff" stroke="#065f46" stroke-width="2.2"/>
+                        <rect x="14" y="36" width="36" height="14" rx="2" fill="#d1fae5" stroke="#065f46" stroke-width="2.2"/>
+                        <path d="M27 50V43C27 40.2 29.2 38 32 38C34.8 38 37 40.2 37 43V50" fill="#059669"/>
+                        <path d="M10 50H54" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Kelahiran Kekasih Allah',
+                        points: [
+                            'Nama: Muhammad bin Abdullah. Bangsa: Arab Quraisy.',
+                            'Tarikh & Tempat Lahir: Hari Isnin, 12 Rabiulawal Tahun Gajah di Makkah.',
+                            'Ibu: Aminah binti Wahab. Datuk: Abdul Muttalib (menamakan baginda "Muhammad" bermaksud Yang Terpuji).',
+                            'Disusukan oleh Halimah As-Sa\'diyah di perkampungan Bani Sa\'ad.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2: Teladani Sifat Siddiq Nabi Muhammad SAW',
+                        points: [
+                            '4 Sifat Wajib Nabi: Siddiq (bercakap benar), Amanah (jujur), Tabligh (menyampaikan), Fatanah (bijaksana).',
+                            'Nabi Muhammad SAW tidak pernah berbohong walaupun ketika bergurau dan sentiasa dipercayai.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 3: Kenali Keluarga Nabi Muhammad SAW',
+                        points: [
+                            '7 cahaya mata Nabi SAW: Qasim, Abdullah, Ibrahim, Zainab, Ruqayyah, Ummu Kalsum dan Fatimah.',
+                            'Nabi seorang yang sangat penyayang, sabar (memanjangkan sujud ketika cucunya Hasan & Husain memanjat belakang baginda), bertanggungjawab dan tegas.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Bilakah tarikh kelahiran Nabi Muhammad SAW?',
+                        options: [
+                            'Isnin, 12 Rabiulawal Tahun Gajah',
+                            'Jumaat, 1 Ramadan Tahun Gajah',
+                            'Ahad, 10 Syawal Tahun Gajah',
+                            'Selasa, 12 Muharam Tahun Gajah'
+                        ],
+                        ans: 0,
+                        explain: 'Nabi Muhammad SAW dilahirkan pada hari Isnin, 12 Rabiulawal Tahun Gajah.'
+                    },
+                    {
+                        q: 'Di manakah tempat kelahiran Nabi Muhammad SAW?',
+                        options: ['Madinah', 'Makkah', 'Syam', 'Mesir'],
+                        ans: 1,
+                        explain: 'Nabi Muhammad SAW dilahirkan di kota Makkah daripada keturunan Arab Quraisy yang mulia.'
+                    },
+                    {
+                        q: 'Siapakah nama bapa dan ibu Nabi Muhammad SAW?',
+                        options: [
+                            'Abu Talib dan Khadijah',
+                            'Abdullah dan Aminah',
+                            'Abdul Muttalib dan Halimah',
+                            'Ibrahim dan Fatimah'
+                        ],
+                        ans: 1,
+                        explain: 'Bapa baginda ialah Abdullah bin Abdul Muttalib dan ibunya ialah Aminah binti Wahab.'
+                    },
+                    {
+                        q: 'Siapakah datuk Nabi Muhammad SAW yang membawa baginda ke Kaabah dan menamakannya Muhammad?',
+                        options: ['Abu Lahab', 'Abu Talib', 'Abdul Muttalib', 'Hashim'],
+                        ans: 2,
+                        explain: 'Datuk baginda, Abdul Muttalib membawa baginda ke Kaabah dan menamakannya Muhammad.'
+                    },
+                    {
+                        q: 'Siapakah ibu susuan Nabi Muhammad SAW di perkampungan Bani Sa\'ad?',
+                        options: ['Aminah binti Wahab', 'Halimah As-Sa\'diyah', 'Khadijah binti Khuwailid', 'Fatimah Az-Zahra'],
+                        ans: 1,
+                        explain: 'Baginda dibesarkan dan disusukan oleh Halimah As-Sa\'diyah di perkampungan Bani Sa\'ad.'
+                    },
+                    {
+                        q: 'Apakah maksud nama "Muhammad"?',
+                        options: ['Yang bijaksana', 'Yang terpuji', 'Yang berani', 'Yang penyabar'],
+                        ans: 1,
+                        explain: 'Nama Muhammad membawa maksud "Yang terpuji".'
+                    },
+                    {
+                        q: 'Berapakah bilangan sifat wajib bagi Nabi Muhammad SAW?',
+                        options: ['2 sifat', '3 sifat', '4 sifat', '6 sifat'],
+                        ans: 2,
+                        explain: 'Terdapat 4 sifat wajib Nabi SAW iaitu Siddiq, Amanah, Tabligh dan Fatanah.'
+                    },
+                    {
+                        q: 'Apakah maksud sifat wajib "Siddiq"?',
+                        options: ['Bijaksana', 'Menyampaikan', 'Jujur', 'Bercakap benar'],
+                        ans: 3,
+                        explain: 'Siddiq bermaksud bercakap benar. Nabi Muhammad SAW tidak pernah berbohong walau sekali.'
+                    },
+                    {
+                        q: 'Berapakah jumlah anak (cahaya mata) Nabi Muhammad SAW?',
+                        options: ['4 orang', '5 orang', '7 orang', '9 orang'],
+                        ans: 2,
+                        explain: 'Anak Nabi SAW ada 7 orang: Qasim, Abdullah, Ibrahim, Zainab, Ruqayyah, Ummu Kalsum dan Fatimah.'
+                    },
+                    {
+                        q: 'Apakah yang dilakukan oleh Nabi Muhammad SAW ketika cucunya Hasan dan Husain memanjat belakang baginda semasa sedang sujud?',
+                        options: [
+                            'Baginda memarahi mereka',
+                            'Baginda memanjangkan tempoh sujud dengan penuh sabar',
+                            'Baginda terus berhenti solat',
+                            'Baginda menyuruh orang lain mengangkat mereka dengan kasar'
+                        ],
+                        ans: 1,
+                        explain: 'Nabi SAW menunjukkan sifat penyabar dan penyayang dengan memanjangkan tempoh sujud baginda.'
+                    }
+                ]
+            },
+            {
+                id: 'adab',
+                label: 'Genius Adab',
+                fullTitle: 'Bidang Adab',
+                subtitle: 'Unit 1 - 4: Kebersihan Diri, Keluarga, Zikir & Selawat',
+                iconBg: 'linear-gradient(135deg, #f43f5e 0%, #ec4899 100%)',
+                headerClass: 'bg-gradient-to-r from-rose-500 to-pink-600',
+                // Ikon Hati Kasih Sayang & Bintang Akhlak Mulia
+                svg: `
+                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                        <path d="M32 51C32 51 13 39.5 13 25.5C13 19.2 17.8 14.5 23.8 14.5C27.5 14.5 30.5 16.5 32 19.2C33.5 16.5 36.5 14.5 40.2 14.5C46.2 14.5 51 19.2 51 25.5C51 39.5 32 51 32 51Z" fill="#ffffff" stroke="#881337" stroke-width="2.3" stroke-linejoin="round"/>
+                        <path d="M26 28C26 26.5 27.5 25.5 29 26.5" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M35 26.5C36.5 25.5 38 26.5 38 28" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M27 34C28.5 36.2 35.5 36.2 37 34" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                `,
+                notes: [
+                    {
+                        title: 'Unit 1: Bersih Diri Hiasi Peribadi',
+                        points: [
+                            'Menjaga kebersihan diri ialah menjaga kebersihan tubuh badan dan pakaian daripada najis dan kekotoran.',
+                            'Kebersihan itu sebahagian daripada iman. Mengabaikannya menyebabkan mudah dijangkiti penyakit dan ibadah tidak diterima.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 2: Keluargaku Sayang',
+                        points: [
+                            'Keluarga ialah orang yang mempunyai pertalian persaudaraan dengan kita.',
+                            'Adab terhadap keluarga: Mengucapkan salam, saling menyayangi, hormat-menghormati, menggunakan bahasa sopan dan saling menziarahi.'
+                        ]
+                    },
+                    {
+                        title: 'Unit 3 & 4: Zikrullah & Rasulullah SAW Ikutanku',
+                        points: [
+                            'Zikir ialah mengingati Allah dengan hati, lisan atau perbuatan (Subhanallah, Alhamdulillah, Lailahaillallah, Allahu Akbar). Zikir menenangkan jiwa.',
+                            'Selawat ialah doa atau pujian untuk memohon keberkatan kepada Nabi Muhammad SAW.',
+                            'Sesiapa yang berselawat sekali, Allah akan berselawat kepadanya 10 kali. Orang yang tidak berselawat ialah orang yang bakhil.'
+                        ]
+                    }
+                ],
+                questions: [
+                    {
+                        q: 'Apakah pengertian menjaga kebersihan diri?',
+                        options: [
+                            'Memakai pakaian yang mahal sahaja',
+                            'Menjaga kebersihan tubuh badan dan pakaian daripada najis dan kekotoran',
+                            'Membasuh muka pada waktu pagi sahaja',
+                            'Menyimpan kasut di dalam bilik tidur'
+                        ],
+                        ans: 1,
+                        explain: 'Menjaga kebersihan diri bermaksud membersihkan tubuh badan dan pakaian daripada najis dan kekotoran.'
+                    },
+                    {
+                        q: 'Apakah akibat jika kita mengabaikan kebersihan diri?',
+                        options: [
+                            'Kawan-kawan semakin suka',
+                            'Kesihatan sentiasa terjamin',
+                            'Mudah dijangkiti penyakit dan ibadah tidak diterima',
+                            'Solat menjadi lebih khusyuk'
+                        ],
+                        ans: 2,
+                        explain: 'Mengabaikan kebersihan diri boleh menyebabkan ibadah tidak diterima, mudah sakit dan dijauhi kawan.'
+                    },
+                    {
+                        q: 'Siapakah yang dimaksudkan dengan "keluarga"?',
+                        options: [
+                            'Orang yang mempunyai pertalian persaudaraan dengan kita',
+                            'Semua orang yang tinggal di negara lain',
+                            'Orang yang tidak kita kenali di pasar raya',
+                            'Rakan sekelas sahaja'
+                        ],
+                        ans: 0,
+                        explain: 'Keluarga ialah orang yang mempunyai pertalian persaudaraan dengan kita seperti ibu bapa dan adik-beradik.'
+                    },
+                    {
+                        q: 'Manakah antara berikut merupakan adab yang baik terhadap keluarga?',
+                        options: [
+                            'Menengking ibu bapa apabila disuruh',
+                            'Mengucapkan salam, menggunakan bahasa sopan dan hormat-menghormati',
+                            'Tidak mahu menziarahi datuk dan nenek',
+                            'Mengabaikan nasihat orang tua'
+                        ],
+                        ans: 1,
+                        explain: 'Kita hendaklah sentiasa memberi salam, bercakap sopan dan menghormati ahli keluarga.'
+                    },
+                    {
+                        q: 'Apakah pengertian "Zikir"?',
+                        options: [
+                            'Bermain bersama rakan-rakan',
+                            'Mengingati Allah dengan hati, lisan atau perbuatan',
+                            'Membaca cerita dongeng sebelum tidur',
+                            'Bercakap dengan suara yang kuat'
+                        ],
+                        ans: 1,
+                        explain: 'Zikir ialah mengingati Allah sama ada dengan hati, lisan atau perbuatan.'
+                    },
+                    {
+                        q: 'Apakah kepentingan mengamalkan zikir dalam kehidupan harian?',
+                        options: [
+                            'Jiwa menjadi tenang dan hubungan semakin dekat dengan Allah',
+                            'Menjadikan kita lalai daripada mengingati Allah',
+                            'Menjauhkan diri daripada amalan sunnah',
+                            'Menyebabkan hati menjadi gelisah'
+                        ],
+                        ans: 0,
+                        explain: 'Dengan mengingati Allah (berzikir), jiwa akan menjadi tenang dan tenteram.'
+                    },
+                    {
+                        q: 'Manakah antara berikut merupakan contoh bacaan zikir yang diajar dalam buku teks?',
+                        options: [
+                            'Subhanallah, Alhamdulillah dan Allahu Akbar',
+                            'Selamat pagi dan selamat malam',
+                            'Terima kasih dan sama-sama',
+                            'Tahniah dan syabas'
+                        ],
+                        ans: 0,
+                        explain: 'Contoh zikir ialah Subhanallah, Alhamdulillah, Lailahaillallah, Allahu Akbar dan Astaghfirullah.'
+                    },
+                    {
+                        q: 'Apakah maksud "Selawat" ke atas Nabi Muhammad SAW?',
+                        options: [
+                            'Ucapan tahniah pada hari raya',
+                            'Doa atau pujian untuk memohon keberkatan kepada Nabi Muhammad SAW',
+                            'Salam ketika masuk ke dalam rumah',
+                            'Niat sebelum mengambil wuduk'
+                        ],
+                        ans: 1,
+                        explain: 'Selawat ialah doa atau pujian untuk memohon keberkatan dan kesejahteraan ke atas Nabi Muhammad SAW.'
+                    },
+                    {
+                        q: 'Jika seseorang berselawat ke atas Nabi Muhammad SAW sekali, berapakah kali Allah akan berselawat kepadanya?',
+                        options: ['2 kali', '5 kali', '10 kali', '3 kali'],
+                        ans: 2,
+                        explain: 'Sesiapa yang berselawat kepada Nabi sekali, maka Allah akan berselawat kepadanya sepuluh kali.'
+                    },
+                    {
+                        q: 'Menurut info dalam buku teks, apakah gelaran bagi orang yang tidak mahu berselawat kepada Nabi?',
+                        options: ['Orang yang pemurah', 'Orang yang bakhil (kedekut)', 'Orang yang penyabar', 'Orang yang bijak'],
+                        ans: 1,
+                        explain: 'Orang yang tidak berselawat apabila disebut nama Nabi merupakan orang yang bakhil.'
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. PENGURUSAN KEADAAN (STATE) & SIMPANAN
+        // ==========================================
+        const STORAGE_KEY = 'genius_pis_tahun1_scores_v1';
+        let savedScores = {};
+        let soundEnabled = true;
+
+        // Keadaan kuiz semasa
+        let activeModule = null;
+        let currentQIndex = 0;
+        let currentQuizScore = 0;
+        let hasAnsweredCurrent = false;
+
+        // Muat skor dari localStorage dengan selamat
+        function loadScores() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                savedScores = raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                savedScores = {};
+            }
+        }
+
+        function persistScores() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedScores));
+            } catch (e) {
+                // Abaikan jika sekatan privasi iframe
+            }
+        }
+
+        // ==========================================
+        // 3. KESAN BUNYI INTERAKTIF (TONE.JS)
+        // ==========================================
+        let synth = null;
+
+        function initAudio() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    if (Tone.context.state !== 'running') {
+                        Tone.start();
+                    }
+                    if (!synth) {
+                        synth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.02, decay: 0.12, sustain: 0.1, release: 0.35 }
+                        }).toDestination();
+                        synth.volume.value = -8;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease('G5', '32n', now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n', now);
+                    synth.triggerAttackRelease('C6', '8n', now + 0.12);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease('E4', '16n', now);
+                    synth.triggerAttackRelease('C4', '8n', now + 0.12);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease('C5', '16n', now);
+                    synth.triggerAttackRelease('E5', '16n', now + 0.1);
+                    synth.triggerAttackRelease('G5', '16n', now + 0.2);
+                    synth.triggerAttackRelease(['C6', 'E6'], '4n', now + 0.32);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').textContent = soundEnabled ? 'Bunyi: Hidup' : 'Bunyi: Senyap';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ==========================================
+        // 4. PAPARAN SKRIN UTAMA (LAUNCHER GRID)
+        // ==========================================
+        function getTotalScore() {
+            return MODULES.reduce((sum, m) => sum + (savedScores[m.id] || 0), 0);
+        }
+
+        function renderHomeGrid() {
+            const grid = document.getElementById('appGrid');
+            grid.innerHTML = '';
+
+            // Jana 7 ikon Bidang Buku Teks
+            MODULES.forEach((mod) => {
+                const best = savedScores[mod.id] || 0;
+                const isPerfect = best === 10;
+
+                const tile = document.createElement('button');
+                tile.className = 'app-tile group flex flex-col items-center focus:outline-none cursor-pointer w-full max-w-[116px]';
+                tile.onclick = () => {
+                    playSound('click');
+                    openModule(mod.id);
+                };
+
+                tile.innerHTML = `
+                    <div class="relative">
+                        <div class="app-icon-box w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center" style="background: ${mod.iconBg};">
+                            ${mod.svg}
+                        </div>
+                        <span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold shadow-md border ${
+                            isPerfect
+                                ? 'bg-amber-400 text-amber-950 border-amber-200'
+                                : best > 0
+                                    ? 'bg-emerald-500 text-white border-emerald-200'
+                                    : 'bg-slate-900/80 text-white/90 border-white/20'
+                        }">
+                            ${isPerfect ? '★ 10/10' : `${best}/10`}
+                        </span>
+                    </div>
+                    <span class="mt-2.5 text-xs sm:text-sm font-bold text-white text-center leading-tight drop-shadow">
+                        ${mod.label}
+                    </span>
+                `;
+                grid.appendChild(tile);
+            });
+
+            // Ikon ke-8: Pencapaian (Melengkapkan susunan 3-3-2 seperti gambar contoh!)
+            const total = getTotalScore();
+            const achTile = document.createElement('button');
+            achTile.className = 'app-tile group flex flex-col items-center focus:outline-none cursor-pointer w-full max-w-[116px]';
+            achTile.onclick = () => {
+                playSound('click');
+                openAchievements();
+            };
+
+            achTile.innerHTML = `
+                <div class="relative">
+                    <div class="app-icon-box w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center" style="background: linear-gradient(135deg, #eab308 0%, #ea580c 100%);">
+                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none">
+                            <path d="M20 16H44V28C44 35 38.6 40 32 40C25.4 40 20 35 20 28V16Z" fill="#ffffff" stroke="#7c2d12" stroke-width="2.2"/>
+                            <path d="M20 20H13C13 26 15.5 30 20 30" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M44 20H51C51 26 48.5 30 44 30" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M32 40V48M23 48H41" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M32 21L33.5 24.5L37.3 24.8L34.4 27.3L35.3 31L32 29L28.7 31L29.6 27.3L26.7 24.8L30.5 24.5L32 21Z" fill="#f59e0b"/>
+                        </svg>
+                    </div>
+                    <span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full text-[11px] font-extrabold shadow-md bg-white text-amber-700 border border-amber-200">
+                        ${total}/70
+                    </span>
+                </div>
+                <span class="mt-2.5 text-xs sm:text-sm font-bold text-white text-center leading-tight drop-shadow">
+                    Rekod Skor
+                </span>
+            `;
+            grid.appendChild(achTile);
+
+            document.getElementById('homeTotalScore').textContent = total;
+        }
+
+        // ==========================================
+        // 5. NAVIGASI SKRIN
+        // ==========================================
+        function showScreen(screenId) {
+            ['homeScreen', 'moduleScreen', 'achievementScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            playSound('click');
+            renderHomeGrid();
+            showScreen('homeScreen');
+        }
+
+        function openModule(moduleId) {
+            activeModule = MODULES.find(m => m.id === moduleId);
+            if (!activeModule) return;
+
+            // Kemas kini kepala kad bidang
+            const headerBg = document.getElementById('moduleHeaderBg');
+            headerBg.className = `p-5 sm:p-6 text-white flex items-center gap-4 ${activeModule.headerClass}`;
+            document.getElementById('moduleHeaderIcon').innerHTML = activeModule.svg;
+            document.getElementById('moduleTitle').textContent = activeModule.fullTitle;
+            document.getElementById('moduleSubtitle').textContent = activeModule.subtitle;
+            document.getElementById('moduleBadge').textContent = activeModule.label;
+
+            // Jana Nota Ringkas
+            const notaList = document.getElementById('notaList');
+            notaList.innerHTML = '';
+            activeModule.notes.forEach((note, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 border border-slate-200/90 rounded-2xl p-4';
+                card.innerHTML = `
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <h3 class="font-extrabold text-slate-800 text-sm sm:text-base">${note.title}</h3>
+                    </div>
+                    <ul class="space-y-1.5 pl-2">
+                        ${note.points.map(p => `
+                            <li class="text-xs sm:text-sm text-slate-600 leading-relaxed flex items-start gap-2">
+                                <span class="text-emerald-500 font-bold mt-0.5">•</span>
+                                <span>${p}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                notaList.appendChild(card);
+            });
+
+            switchTab('nota', true);
+            showScreen('moduleScreen');
+        }
+
+        function switchTab(tab, silent = false) {
+            if (!silent) playSound('click');
+            const notaBtn = document.getElementById('tabNotaBtn');
+            const kuizBtn = document.getElementById('tabKuizBtn');
+            const notaCont = document.getElementById('notaContainer');
+            const kuizCont = document.getElementById('kuizContainer');
+
+            if (tab === 'nota') {
+                notaBtn.className = 'py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-emerald-700 shadow-sm';
+                kuizBtn.className = 'py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-500 hover:text-slate-700';
+                notaCont.classList.remove('hidden');
+                kuizCont.classList.add('hidden');
+            } else {
+                kuizBtn.className = 'py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-emerald-700 shadow-sm';
+                notaBtn.className = 'py-2.5 px-3 rounded-2xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-500 hover:text-slate-700';
+                notaCont.classList.add('hidden');
+                kuizCont.classList.remove('hidden');
+                startQuiz();
+            }
+        }
+
+        // ==========================================
+        // 6. ENJIN KUIZ 10 SOALAN
+        // ==========================================
+        function startQuiz() {
+            currentQIndex = 0;
+            currentQuizScore = 0;
+            document.getElementById('quizPlayArea').classList.remove('hidden');
+            document.getElementById('quizResultArea').classList.add('hidden');
+            renderQuestion();
+        }
+
+        function restartCurrentQuiz() {
+            playSound('click');
+            startQuiz();
+        }
+
+        function renderQuestion() {
+            hasAnsweredCurrent = false;
+            const totalQ = activeModule.questions.length;
+            const qObj = activeModule.questions[currentQIndex];
+
+            document.getElementById('quizProgressText').textContent = `Soalan ${currentQIndex + 1} daripada ${totalQ}`;
+            document.getElementById('quizCurrentScore').textContent = currentQuizScore;
+            document.getElementById('quizProgressBar').style.width = `${((currentQIndex + 1) / totalQ) * 100}%`;
+            document.getElementById('quizQuestionText').textContent = qObj.q;
+
+            // Sembunyikan maklum balas
+            document.getElementById('quizFeedback').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `optBtn_${idx}`;
+                btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/50 transition flex items-center gap-3.5 cursor-pointer group';
+                btn.onclick = () => selectAnswer(idx);
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-700 font-extrabold text-sm flex items-center justify-center shrink-0 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-700 leading-snug">
+                        ${optText}
+                    </span>
+                `;
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const qObj = activeModule.questions[currentQIndex];
+            const isCorrect = selectedIdx === qObj.ans;
+
+            if (isCorrect) {
+                currentQuizScore++;
+                document.getElementById('quizCurrentScore').textContent = currentQuizScore;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            // Warnakan butang pilihan
+            qObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`optBtn_${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-400', 'hover:bg-emerald-50/50', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (idx === qObj.ans) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-center gap-3.5';
+                    btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 flex items-center gap-3.5';
+                    btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-rose-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0';
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Papar maklum balas & penerangan
+            const fbBox = document.getElementById('quizFeedback');
+            const fbEmoji = document.getElementById('feedbackEmoji');
+            const fbTitle = document.getElementById('feedbackTitle');
+            const fbExplain = document.getElementById('feedbackExplain');
+            const nextBtn = document.getElementById('nextQuestionBtn');
+
+            if (isCorrect) {
+                fbBox.className = 'mt-5 rounded-2xl p-4 border-2 border-emerald-200 bg-emerald-50/80 text-emerald-900 animate-pop';
+                fbEmoji.textContent = '🎉';
+                fbTitle.textContent = 'Tahniah! Jawapan kamu betul!';
+            } else {
+                fbBox.className = 'mt-5 rounded-2xl p-4 border-2 border-rose-200 bg-rose-50/80 text-rose-900 animate-pop';
+                fbEmoji.textContent = '💡';
+                fbTitle.textContent = 'Belum tepat! Jangan putus asa.';
+            }
+
+            fbExplain.textContent = qObj.explain;
+            nextBtn.textContent = currentQIndex === activeModule.questions.length - 1
+                ? 'Lihat Keputusan Akhir 🏆'
+                : 'Soalan Seterusnya →';
+            fbBox.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (currentQIndex < activeModule.questions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            // Simpan markah terbaik
+            const prevBest = savedScores[activeModule.id] || 0;
+            if (currentQuizScore > prevBest) {
+                savedScores[activeModule.id] = currentQuizScore;
+                persistScores();
+            }
+
+            playSound('win');
+            document.getElementById('quizPlayArea').classList.add('hidden');
+            document.getElementById('quizResultArea').classList.remove('hidden');
+            document.getElementById('finalScoreNum').textContent = currentQuizScore;
+
+            let stars = '⭐';
+            let heading = 'Bagus! Cuba Lagi Ya!';
+            let subtext = 'Baca semula Nota Ringkas dan cuba lagi untuk skor penuh.';
+
+            if (currentQuizScore >= 9) {
+                stars = '⭐⭐⭐';
+                heading = 'Cemerlang! Kamu Memang Genius!';
+                subtext = 'Masya-Allah, penguasaan kamu sangat hebat dalam bidang ini!';
+            } else if (currentQuizScore >= 6) {
+                stars = '⭐⭐';
+                heading = 'Tahniah! Usaha Yang Baik!';
+                subtext = 'Sedikit lagi untuk mencapai markah penuh 10/10.';
+            }
+
+            document.getElementById('resultStars').textContent = stars;
+            document.getElementById('resultHeading').textContent = heading;
+            document.getElementById('resultSubtext').textContent = subtext;
+        }
+
+        // ==========================================
+        // 7. PAPARAN PENCAPAIAN & SET SEMULA
+        // ==========================================
+        function openAchievements() {
+            const total = getTotalScore();
+            document.getElementById('achTotalScore').textContent = total;
+
+            let rank = 'Mula Belajar';
+            if (total === 70) rank = 'Juara Genius Pendidikan Islam! 🌟';
+            else if (total >= 50) rank = 'Murid Cemerlang 🏅';
+            else if (total >= 25) rank = 'Pelajar Rajin ✨';
+            document.getElementById('achRankLabel').textContent = rank;
+
+            const list = document.getElementById('achievementList');
+            list.innerHTML = '';
+
+            MODULES.forEach((mod) => {
+                const score = savedScores[mod.id] || 0;
+                const pct = (score / 10) * 100;
+
+                const row = document.createElement('div');
+                row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3.5';
+                row.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm" style="background: ${mod.iconBg};">
+                        <div class="scale-75">${mod.svg}</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <p class="font-bold text-sm text-slate-800 truncate">${mod.fullTitle}</p>
+                            <span class="text-xs font-extrabold ${score === 10 ? 'text-amber-600' : 'text-emerald-600'} shrink-0">${score} / 10</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500 ${score === 10 ? 'bg-amber-400' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                    <button onclick="openModule('${mod.id}')" class="text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl transition cursor-pointer shrink-0">
+                        Buka
+                    </button>
+                `;
+                list.appendChild(row);
+            });
+
+            showScreen('achievementScreen');
+        }
+
+        function openResetModal() {
+            playSound('click');
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            playSound('click');
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmResetScores() {
+            savedScores = {};
+            persistScores();
+            closeResetModal();
+            openAchievements();
+        }
+
+        // ==========================================
+        // 8. PERMULAAN APLIKASI
+        // ==========================================
+        window.onload = function () {
+            loadScores();
+            renderHomeGrid();
+        };
+    </script>
+</body>
+</html>
